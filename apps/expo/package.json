@@ -9,7 +9,8 @@
     "ios": "yarn fix-xcode-env && npx expo run:ios",
     "eject": "npx expo eject",
     "fix-xcode-env": "node scripts/fix-xcode-env.mjs",
-    "prebuild": "yarn expo prebuild"
+    "prebuild": "yarn expo prebuild",
+    "release": "yarn react-native build-android --mode=release"
   },
   "dependencies": {
     "@babel/runtime": "^7.26.0",
@@ -42,6 +43,7 @@
   "devDependencies": {
     "@babel/core": "^7.24.6",
     "@expo/metro-config": "0.19.9",
+    "@react-native-community/cli": "^18.0.0",
     "@tamagui/babel-plugin": "^1.125.26",
     "metro-minify-terser": "^0.81.0",
     "typescript": "^5.7.3"

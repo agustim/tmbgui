@@ -102,3 +102,58 @@ You may potentially want to have the native module transpiled for the next app. 
 - Install command to be `yarn set version stable && yarn install`
 - Build command: leave default setting
 - Output dir: leave default setting
+
+### Generate .apk and .aab with expo app without eas
+
+based in : https://gist.github.com/chirag-chhajed/d0bc667325544c3e7cccc04e03b5d1dc
+
+1. Generate keystore file:
+
+`keytool -genkeypair -v -storetype PKCS12 -keystore my-upload-key.keystore -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000`
+
+2. Copy (or link) this keystore to `android/app`
+3. Add to end file in `android/gradle.properties`
+
+```
+MYAPP_UPLOAD_STORE_FILE=my-upload-key.keystore
+MYAPP_UPLOAD_KEY_ALIAS=my-key-alias
+MYAPP_UPLOAD_STORE_PASSWORD=*****
+MYAPP_UPLOAD_KEY_PASSWORD=*****
+```
+
+4. Change in `android/app/build.gradle` in `signingConfigs` and `buildTypes`.
+
+```
+signingConfigs {
+    release {
+        if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+            storeFile file(MYAPP_UPLOAD_STORE_FILE)
+            storePassword MYAPP_UPLOAD_STORE_PASSWORD
+            keyAlias MYAPP_UPLOAD_KEY_ALIAS
+            keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+        }
+    }
+}
+buildTypes {
+    release {
+        ...
+        signingConfig signingConfigs.release
+    }
+}
+```
+
+5. Change `apps/expo/package.json`
+   in `scripts` section:
+
+```
+    ...
+    "prebuild": "yarn expo prebuild",
+    "release": "yarn react-native build-android --mode=release"
+```
+
+6. Generate release:
+   `yarn run release`
+   Now, you can find `.aab` in `apps/expo/android/app/build/outputs/bundle/release/`
+
+7. You can install (.apk) in android with USB cable `yarn run android --variant release`
+   Or `adb -s <device_id> install -r -d --user 0 apps/expo/android/app/build/outputs/apk/release/app-release.apk`
