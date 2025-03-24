@@ -69,8 +69,8 @@ export function HomeScreen({ pagesMode = false }: { pagesMode?: boolean }) {
                 )
               })}
           </YStack>
+          {/* <Paragraph>{JSON.stringify(data)}</Paragraph> */}
         </ScrollView>
-        <Paragraph></Paragraph>
         <Separator />
       </YStack>
 

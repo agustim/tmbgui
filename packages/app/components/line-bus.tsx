@@ -14,8 +14,6 @@ import {
   Text,
   Circle,
 } from '@my/ui'
-import { ChevronDown, ChevronUp } from '@tamagui/lucide-icons'
-import { Platform } from 'react-native'
 import type {
   BusStopTimeAndIdArray,
   LinieTrajectesCompleteData,
@@ -39,7 +37,10 @@ function BusTimes({ bustimes }: { bustimes: BusStopTimeAndIdArray[] }) {
 }
 
 function LineBus({ data }: { data: LinieTrajectesCompleteData }) {
-  const getClassBusNumber = (line: string) => {
+  const getBackgroundColorBusNumber = (line: string, id_operador: number) => {
+    if (id_operador != 2) {
+      return 'yellow'
+    }
     if (line.startsWith('H')) {
       return 'blue'
     } else if (line.startsWith('V')) {
@@ -51,11 +52,27 @@ function LineBus({ data }: { data: LinieTrajectesCompleteData }) {
     }
   }
 
+  const getColorBusNumber = (line: string, id_operador: number) => {
+    if (id_operador != 2) {
+      return 'black'
+    } else {
+      return 'white'
+    }
+  }
+
   return (
     <YStack gap="$1">
       <XStack gap="$4" pl="$4">
-        <Circle size={35} backgroundColor={`${getClassBusNumber(data.nom_linia)}`}>
-          <Paragraph text="center" width="$5" color="white" fontSize={13}>
+        <Circle
+          size={35}
+          backgroundColor={`${getBackgroundColorBusNumber(data.nom_linia, data.id_operador)}`}
+        >
+          <Paragraph
+            text="center"
+            width="$5"
+            color={`${getColorBusNumber(data.nom_linia, data.id_operador)}`}
+            fontSize={13}
+          >
             {data.nom_linia}
           </Paragraph>
         </Circle>
