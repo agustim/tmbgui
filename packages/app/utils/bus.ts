@@ -2,15 +2,6 @@
 
 import { ParadeLineData } from './types'
 
-const PUSH_TIMEOUT = 10000
-
-const askBusStops = async (busStops: string[], setData: Function) => {
-  await getBusStops(busStops, setData)
-  setTimeout(() => {
-    askBusStops(busStops, setData)
-  }, PUSH_TIMEOUT)
-}
-
 const getBusStop = async (idBusStop: string = ''): Promise<ParadeLineData | null> => {
   try {
     const response = await fetch(
@@ -43,7 +34,13 @@ const getBusStop = async (idBusStop: string = ''): Promise<ParadeLineData | null
   }
 }
 
-const getBusStops = async (list_busstop: string[], setData: Function) => {
+const getBusStops = async (
+  list_busstop: string[],
+  setData: Function,
+  activeSpinner: Function,
+  inactiveSpinner: Function
+) => {
+  activeSpinner()
   list_busstop.forEach(async (busstop) => {
     const parada = await getBusStop(busstop)
     if (parada && parada.parades.length > 0) {
@@ -55,6 +52,7 @@ const getBusStops = async (list_busstop: string[], setData: Function) => {
       console.log('No hi ha parades')
     }
   })
+  inactiveSpinner()
 }
 
-export { askBusStops, getBusStop, getBusStops }
+export { getBusStop, getBusStops }

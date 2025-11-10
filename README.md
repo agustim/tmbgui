@@ -152,7 +152,9 @@ buildTypes {
 ```
 
 6. Generate release:
-   `yarn run release`
+
+   `cd apps/expo && yarn run release`
+
    Now, you can find `.aab` in `apps/expo/android/app/build/outputs/bundle/release/`
 
 7. You can install (.apk) in android with USB cable `yarn run android --variant release`

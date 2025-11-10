@@ -18,14 +18,14 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.inergai.tmbgui"
+      "bundleIdentifier": "org.inergia.tmbgui"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.yourprojectsname.app"
+      "package": "org.inergia.tmbgui"
     },
     "web": {
       "favicon": "./assets/favicon.png"

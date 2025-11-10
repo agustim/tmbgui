@@ -84,7 +84,7 @@ function LineBus({ data }: { data: LinieTrajectesCompleteData }) {
 
 function BusStop({ data }: { data: ParadesCompleteData }) {
   return (
-    <YStack gap="$4">
+    <YStack gap="$1">
       <H3>
         {data.codi_parada}. {data.nom_parada}
       </H3>
