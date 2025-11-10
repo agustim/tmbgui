@@ -17,6 +17,7 @@ import { ChevronDown, ChevronUp, X } from '@tamagui/lucide-icons'
 import { useState, useEffect } from 'react'
 import { Platform } from 'react-native'
 import { useLink } from 'solito/navigation'
+import { Link } from 'expo-router'
 import type { ParadeLineData } from 'app/utils/types.d.ts'
 import { getBusStops } from 'app/utils/bus'
 import { BusStop } from 'app/components/line-bus'
@@ -69,13 +70,13 @@ export function HomeScreen({ pagesMode = false }: { pagesMode?: boolean }) {
         )}
       </XStack>
 
-      <YStack gap="$4">
+      <YStack flex={1} gap="$4" width="100%">
         <XStack>
           <H1 text="center" color="$color12">
             TMB
           </H1>
         </XStack>
-        <ScrollView>
+        <ScrollView flex={1}>
           <YStack gap="$1">
             {data &&
               Object.keys(data).map((key, index) => {
@@ -90,6 +91,11 @@ export function HomeScreen({ pagesMode = false }: { pagesMode?: boolean }) {
           </YStack>
           {/* <Paragraph>{JSON.stringify(data)}</Paragraph> */}
         </ScrollView>
+        <XStack justify="center">
+          <Link href="/about" asChild>
+            <Button>Més informació i fonts</Button>
+          </Link>
+        </XStack>
       </YStack>
     </YStack>
   )
